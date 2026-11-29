@@ -103,6 +103,11 @@ enableEmoji = true
 [markup]
   [markup.goldmark.renderer]
     unsafe = true                  # 允许在 Markdown 里写 HTML
+  [markup.goldmark.extensions.passthrough]
+    enable = true                  # 公式交给 KaTeX 渲染，避免 Markdown 改写下划线
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)'], ['$', '$']]
   [markup.highlight]
     noClasses = false              # 使用主题自带的代码高亮配色（自动适配深色模式）
     codeFences = true

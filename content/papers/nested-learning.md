@@ -37,7 +37,7 @@ hideSummary: true
 
 然而，不难看出，这样的做法有一个明显的问题，那就是上下文的长度。当 n 达到一个很大的值时，为了不让模型遗忘掉前面的内容，我们必须把前面 0～n-1 个词的 k、v 全部存在 cache 里，这肯定是不行的。
 
-不妨想一想人类是怎么阅读文章的：在阅读文章时，你一定不会记得上文所说过的所有文字，而是会大致形成一个记忆。在 softmax attention 中，我们需要一个上文的总和；如果我们不用 softmax，是不是就可以不用存 KV cache 了呢？这就是 linear attention 的思想：每读到一个词，直接把它的标签 k 和内容 v 乘在一起（v × k^T），获取到这个词的信息，并且将它“压缩”成一个向量。之后，将它加回到“记忆”上：`M_新 = M_旧 + 新词信息`。写完之后，这个词就可以扔掉了！
+不妨想一想人类是怎么阅读文章的：在阅读文章时，你一定不会记得上文所说过的所有文字，而是会大致形成一个记忆。在 softmax attention 中，我们需要一个上文的总和；如果我们不用 softmax，是不是就可以不用存 KV cache 了呢？这就是 linear attention 的思想：每读到一个词，直接把它的标签 k 和内容 v 乘在一起（$v \times k^\top$），获取到这个词的信息，并且将它“压缩”成一个向量。之后，将它加回到“记忆”上：`M_新 = M_旧 + 新词信息`。写完之后，这个词就可以扔掉了！
 
 Nested Learning（嵌套学习）在这里认为，往这个记忆 M 上不断涂写新信息的过程，在数学上和训练一个小神经网络（做梯度下降）是一样的。
 
@@ -47,19 +47,19 @@ Nested Learning（嵌套学习）在这里认为，往这个记忆 M 上不断�
 
 接下来，经过 attention 的句子已经拥有了上下文的信息，接下来就是过 MLP 了。
 
-归一化完的向量为 `h_t`，那么 MLP 的公式可以表示为：
+归一化完的向量为 $h_t$，那么 MLP 的公式可以表示为：
 
-```text
-Δx_t^mlp = W_down · σ(W_up · h_t) ∈ R^d
-```
+$$
+\Delta x_t^{\text{mlp}} = W_{\text{down}} \, \sigma(W_{\text{up}} h_t) \in \mathbb{R}^d
+$$
 
-将 `W_up` 看成行向量、`W_down` 看成列向量，则可以表示为：
+将 $W_{\text{up}}$ 看成行向量、$W_{\text{down}}$ 看成列向量，则可以表示为：
 
-```text
-Δx_t^mlp = Σ_{j=1}^{d_ff} σ(m_jᵀ · h_t) · c_j
-```
+$$
+\Delta x_t^{\mathrm{mlp}} = \sum_{j=1}^{d_{\mathrm{ff}}} \sigma(m_j^\top h_t) c_j
+$$
 
-这也和 Nested Learning 的思想非常类似了：在数学结构上，MLP 百分之百就是一个把 Key（m_j）和 Value（c_j）硬编码在权重矩阵里的 Attention。
+这也和 Nested Learning 的思想非常类似了：在数学结构上，MLP 百分之百就是一个把 Key（$m_j$）和 Value（$c_j$）硬编码在权重矩阵里的 Attention。
 
 ## 第 1 节：Nested Learning 的核心观点
 

@@ -1,0 +1,10 @@
+/* Formulas rendered by Hugo's transform.ToMath (MathML) */
+.math-display {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex {
+  font-size: 1.02em;
+}
