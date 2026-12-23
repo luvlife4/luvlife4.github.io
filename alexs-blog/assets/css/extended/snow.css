@@ -1,0 +1,25 @@
+/* 下雪 + 滚雪球特效（配合 assets/js/snow.js） */
+.snow-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+.snow-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.snow-layer canvas { position: absolute; top: 0; left: 0; }
+
+.snow-grab, .snow-grab * { cursor: grab !important; }
+.snow-grabbing, .snow-grabbing * { cursor: grabbing !important; }
+
+.snow-toggle { cursor: pointer; }
+.snow-toggle[aria-pressed="false"] { opacity: .4; }
+
+@media print { .snow-sky, .snow-layer { display: none; } }

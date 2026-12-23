@@ -1,0 +1,23 @@
+{{- /* 站内搜索索引：每篇文章按小节拆开，搜索结果能直接跳到对应小节 */ -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+  {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
+    {{- $html := replaceRE `(?s)<annotation.*?</annotation>` "" .Content -}}
+    {{- $html = replaceRE `<(h[2-4])([ >])` "@@SEC@@<$1$2" $html -}}
+    {{- $secs := slice -}}
+    {{- range split $html "@@SEC@@" -}}
+      {{- $id := "" }}{{ $head := "" }}{{ $body := . -}}
+      {{- with findRESubmatch `(?s)^<h[2-4][^>]*id="?([^" >]+)"?[^>]*>(.*?)</h[2-4]>` . 1 -}}
+        {{- $id = index . 0 1 -}}
+        {{- $head = index . 0 2 | plainify | htmlUnescape -}}
+        {{- $body = strings.TrimPrefix (index . 0 0) $body -}}
+      {{- end -}}
+      {{- $text := replaceRE `\s+` " " ($body | replaceRE `</(p|li|h[1-6]|blockquote)>` " " | plainify | htmlUnescape) | strings.TrimSpace -}}
+      {{- if or $head $text }}{{ $secs = $secs | append (dict "id" $id "head" $head "text" $text) }}{{ end -}}
+    {{- end -}}
+    {{- $tags := slice }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+    {{- $date := "" }}{{ if not .Date.IsZero }}{{ $date = .Date.Format "2006-01-02" }}{{ end -}}
+    {{- $index = $index | append (dict "title" .Title "url" (strings.TrimPrefix (relURL "/") .RelPermalink) "date" $date "tags" $tags "sections" $secs) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

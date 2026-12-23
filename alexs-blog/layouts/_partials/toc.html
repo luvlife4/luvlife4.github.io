@@ -1,0 +1,9 @@
+{{- /* 目录：宽屏固定在右侧并跟随阅读进度，窄屏折叠在文章开头 */ -}}
+{{- if findRE "<h[2-4]" .Content 1 }}
+<aside class="toc-wrap">
+  <details class="toc"{{ if (.Param "TocOpen") }} open{{ end }}>
+    <summary accesskey="c"><span class="title">{{ i18n "toc" | default "目录" }}</span></summary>
+    <div class="inner">{{ .TableOfContents }}</div>
+  </details>
+</aside>
+{{- end }}

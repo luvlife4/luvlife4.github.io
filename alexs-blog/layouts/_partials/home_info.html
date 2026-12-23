@@ -1,0 +1,20 @@
+{{- /* 首页顶部：大标题 + 搜索框 + 话题 */ -}}
+{{- with site.Params.homeInfoParams }}
+<section class="hero home-info">
+  <h1>{{ .Title }}</h1>
+  <div class="hero-text">{{ .Content | $.Page.RenderString (dict "display" "block") }}</div>
+  <form class="hero-search" action="{{ "search/" | relURL }}" method="get" role="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input name="q" type="search" autocomplete="off" maxlength="64" placeholder="搜索文章" aria-label="搜索文章">
+    <button type="submit">搜索</button>
+  </form>
+  {{- with site.Taxonomies.tags }}
+  <ul class="chips" aria-label="话题">
+    {{- range first 8 .ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+</section>
+{{- end -}}

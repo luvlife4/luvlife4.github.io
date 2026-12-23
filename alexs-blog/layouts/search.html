@@ -1,0 +1,23 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+<div class="searchbox" id="finder" data-root="{{ relURL "/" }}">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="finderInput" type="search" autocomplete="off" maxlength="64" placeholder="{{ .Params.placeholder | default "搜索文章" }}" aria-label="搜索文章" aria-controls="finderResults">
+  </div>
+  <p class="search-status" id="finderStatus" role="status"></p>
+  <ul class="search-results" id="finderResults"></ul>
+  {{- with site.Taxonomies.tags }}
+  <section class="search-topics" id="finderTopics">
+    <h2>按话题找</h2>
+    <ul class="chips">
+      {{- range .ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{- end }}

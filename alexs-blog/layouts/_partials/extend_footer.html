@@ -1,0 +1,7 @@
+{{- $ui := resources.Get "js/ui.js" | minify | fingerprint }}
+<script defer src="{{ $ui.RelPermalink }}" integrity="{{ $ui.Data.Integrity }}"></script>
+{{- /* 下雪 + 滚雪球特效；在 hugo.toml 里把 params.snow 改成 false 即可关闭 */ -}}
+{{- if site.Params.snow }}
+{{- $js := resources.Get "js/snow.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
