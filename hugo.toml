@@ -5,7 +5,7 @@
 # 部署到 GitHub Pages 时，构建流程会自动填入正确的地址，这里不用改
 baseURL = "https://example.github.io/"
 
-title = "虽然没人看但是我就随便写写的博客"            # 改这里：博客名称
+title = "alex's blog"            # 改这里：博客名称
 theme = "PaperMod"
 languageCode = "zh-cn"
 defaultContentLanguage = "zh"
@@ -31,6 +31,7 @@ enableEmoji = true
   author = "alex"                      # 改这里
   defaultTheme = "auto"                    # 跟随系统深色/浅色模式
   DateFormat = "2006-01-02"
+  snow = true                              # 下雪 + 滚雪球特效，不想要就改成 false
 
   # 首页显示哪些分区的文章（papers = 论文阅读，posts = 普通文章）
   mainSections = ["papers", "posts"]
@@ -46,7 +47,7 @@ enableEmoji = true
   ShowRssButtonInSectionTermList = true
 
   [params.homeInfoParams]
-    Title = "my blog"
+    Title = "alex's blog"
     Content = "你好，希望我的一些笔记能够对你有所帮助。"   # 改这里：首页欢迎语
 
   [[params.socialIcons]]
